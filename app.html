@@ -1,0 +1,996 @@
+<!-- ================= APPLICATION ================= -->
+<div id="app">
+  <aside class="side">
+    <div class="side-brand">
+      <div class="crest">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#e8c65a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2 4 6v6c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6l-8-4Z"/><path d="M12 7v7"/><path d="M9 10h6"/>
+        </svg>
+      </div>
+      <div>
+        <strong>Global Pilgrim</strong>
+        <span>Console v4.2</span>
+      </div>
+    </div>
+
+    <div class="side-group">
+      <span>Operations</span>
+      <button class="nav-item active" data-view="overview" onclick="go('overview')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+        Overview
+      </button>
+      <button class="nav-item" data-view="trading" onclick="go('trading')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>
+        Trading Terminal
+      </button>
+      <button class="nav-item" data-view="terminal" onclick="go('terminal')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="m7 12 3-3 2 2 4-4"/></svg>
+        Trading Floor
+      </button>
+      <button class="nav-item" data-view="mining" onclick="go('mining')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3 6 13h5l-1 8 8-10h-5l1-8Z"/></svg>
+        Mining Engine
+      </button>
+      <button class="nav-item" data-view="traffic" onclick="go('traffic')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17.5 19a4.5 4.5 0 0 0 .5-8.97A6 6 0 0 0 6.2 9.4 4.3 4.3 0 0 0 6.5 19h11Z"/><path d="M9 15l2 2 4-4"/></svg>
+        Cloud Traffic
+      </button>
+    </div>
+
+    <div class="side-group">
+      <span>Ledger</span>
+      <button class="nav-item" data-view="wallets" onclick="go('wallets')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><circle cx="17" cy="14.5" r="1.2"/></svg>
+        Wallets &amp; Balances
+      </button>
+      <button class="nav-item" data-view="bank" onclick="go('bank')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/></svg>
+        External Bank
+      </button>
+      <button class="nav-item" data-view="payouts" onclick="go('payouts')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16"/><path d="M4 12h10"/><path d="M4 17h7"/><circle cx="18" cy="16" r="3"/><path d="m16.5 16 1 1 2-2"/></svg>
+        Payout Rails
+      </button>
+      <button class="nav-item" data-view="integrations" onclick="go('integrations')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 3v6H3"/><path d="M15 21v-6h6"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
+        Integrations
+      </button>
+      <button class="nav-item" data-view="clients" onclick="go('clients')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M17 11a3 3 0 1 0 0-6"/><path d="M18 20c0-2.4-.9-4.2-2.4-5.2"/></svg>
+        Client Accounts
+      </button>
+    </div>
+
+    <div class="side-group">
+      <span>Intelligence</span>
+      <button class="nav-item" data-view="network" onclick="go('network')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="2.5"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="11"/></svg>
+        Network Terminal
+      </button>
+      <button class="nav-item" data-view="nodes" onclick="go('nodes')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg>
+        Node &amp; API Links
+      </button>
+    </div>
+
+    <div class="side-group">
+      <span>System</span>
+      <button class="nav-item" data-view="settings" onclick="go('settings')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 7 19.4a1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 2.6 14H2.5a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 7a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 2.6V2.5a2 2 0 1 1 4 0v.1A1.7 1.7 0 0 0 17 4.6a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+        Settings
+      </button>
+      <button class="nav-item" data-view="audit" onclick="go('audit')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3h9l5 5v13H5z"/><path d="M14 3v5h5"/><path d="M8 13h8M8 17h5"/></svg>
+        Audit Trail
+        <span class="badge" id="auditCount">0</span>
+      </button>
+    </div>
+
+    <div class="side-foot">
+      <div class="who" id="sideWho">Administrator</div>
+      <div class="role" id="sideRole">Full Custody Access</div>
+      <button class="btn-ghost" onclick="lockConsole()">Lock Console</button>
+    </div>
+  </aside>
+
+  <div class="topbar">
+    <div class="tb-title" id="tbTitle">Overview<small id="tbSub">Engine health and consolidated position</small></div>
+    <div class="tb-spacer"></div>
+    <div class="ticker" id="ticker"></div>
+    <span class="pill" id="enginePill"><i class="dot"></i> Engine Live</span>
+    <div class="clock"><b id="clockTime">--:--:--</b> <span id="clockDate"></span></div>
+  </div>
+
+  <main>
+    <!-- OVERVIEW -->
+    <section class="view on" id="view-overview">
+      <div class="view-head">
+        <div>
+          <h2>Consolidated Position</h2>
+          <p>Every figure below is read from the live ledger. Balances update the moment an entry is posted.</p>
+        </div>
+        <div class="head-actions">
+          <button class="btn-sm" onclick="refreshPrices()">Refresh Feed</button>
+          <button class="btn-sm gold" onclick="go('bank')">New Settlement</button>
+        </div>
+      </div>
+
+      <div class="grid g4" style="margin-bottom:14px">
+        <div class="card metric">
+          <div class="lbl">Total Equity</div>
+          <div class="val" id="mEquity">0.00 <small>USD</small></div>
+          <div class="sub"><span class="up" id="mEquityChg">+0.00%</span> since session open</div>
+        </div>
+        <div class="card metric teal">
+          <div class="lbl">Trading Balance</div>
+          <div class="val" id="mTrading">0.00 <small>USD</small></div>
+          <div class="sub" id="mTradingSub">Robot idle</div>
+        </div>
+        <div class="card metric green">
+          <div class="lbl">Profit Balance</div>
+          <div class="val" id="mProfit">0.00 <small>USD</small></div>
+          <div class="sub">Realised, ring-fenced from trading capital</div>
+        </div>
+        <div class="card metric blue">
+          <div class="lbl">Main Balance</div>
+          <div class="val" id="mBank">0.00 <small>USD</small></div>
+          <div class="sub" id="mBankSub">0 settlements pending</div>
+        </div>
+      </div>
+
+      <div class="grid g23" style="margin-bottom:14px">
+        <div class="card">
+          <div class="card-h"><h3>Wallet Structure</h3><span class="hint">Micro &amp; macro custody</span></div>
+          <div class="grid g3" id="walletCards"></div>
+          <div style="margin-top:14px" class="grid g2">
+            <div class="wcard">
+              <div class="wl">Mining Credits (Unsettled)</div>
+              <div class="wv" id="wMining">0.00</div>
+              <div class="wn">Auto-settles to Main Balance</div>
+            </div>
+            <div class="wcard">
+              <div class="wl">CSCS / Capital Market</div>
+              <div class="wv" id="wCscs">0.00</div>
+              <div class="wn">Account active &middot; settlement T+2</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Engine Status</h3><span class="hint" id="statusUpdated">live</span></div>
+          <div class="kv"><span>Trading Robot</span><b id="sRobot">STOPPED</b></div>
+          <div class="kv"><span>Mining Engine</span><b id="sMining">STOPPED</b></div>
+          <div class="kv"><span>Surveillance</span><b id="sSurv">ARMED</b></div>
+          <div class="kv"><span>Market Feed</span><b id="sFeed">CONNECTING</b></div>
+          <div class="kv"><span>Active Nodes</span><b id="sNodes">0</b></div>
+          <div class="kv"><span>Session Node</span><b id="sSession">HQ</b></div>
+          <div style="margin-top:14px;display:flex;gap:8px">
+            <button class="btn-sm green" style="flex:1" onclick="toggleRobot()">Toggle Robot</button>
+            <button class="btn-sm gold" style="flex:1" onclick="go('trading')">Open Terminal</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid g2">
+        <div class="card pad0">
+          <div class="card-h" style="padding:16px 18px 0"><h3>Latest Ledger Entries</h3><span class="hint">Append-only</span></div>
+          <div class="tbl-wrap" style="padding:0 6px 8px">
+            <table>
+              <thead><tr><th>Time</th><th>Type</th><th>Description</th><th class="num">Amount</th></tr></thead>
+              <tbody id="ovLedger"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Engine Log</h3><span class="hint">Streaming</span></div>
+          <div class="log" id="ovLog"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRADING -->
+    <section class="view" id="view-trading">
+      <div class="view-head">
+        <div>
+          <h2>Trading Terminal</h2>
+          <p>Live Forex and multi-asset execution. The human-sense robot reads the feed on a 6-second window: if price rises over 6 seconds it buys, if price falls over 6 seconds it sells, and the instant a position turns positive it is harvested and the profit is posted <b>automatically to your Profit Balance</b> — it never returns to trading capital. It repeats as many times as the market offers an opportunity, with the automatic switch held on for continuous trading.</p>
+        </div>
+        <div class="head-actions">
+          <button class="btn-sm" onclick="refreshPrices()">Sync Feed</button>
+          <button class="btn-sm gold" onclick="transferToMain('profit')">Move Profit &rarr; Main</button>
+        </div>
+      </div>
+
+      <div class="grid g4" style="margin-bottom:14px">
+        <div class="card metric teal"><div class="lbl">Trading Capital</div><div class="val" id="tCapital">0.00</div><div class="sub">Available for execution</div></div>
+        <div class="card metric green"><div class="lbl">Profit Balance</div><div class="val" id="tProfit">0.00</div><div class="sub">Withdrawable, ring-fenced</div></div>
+        <div class="card metric"><div class="lbl">Open Exposure</div><div class="val" id="tExposure">0.00</div><div class="sub" id="tPosCount">0 open positions</div></div>
+        <div class="card metric blue"><div class="lbl">Session P&amp;L</div><div class="val" id="tPnl">0.00</div><div class="sub" id="tPnlPct">0.00% on capital</div></div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px;display:flex;gap:16px;flex-wrap:wrap;align-items:center;padding:12px 16px">
+        <span class="pill ok"><i class="dot"></i> Profit route</span>
+        <span class="hint">Market &rarr; <b id="fpBal">$0.00</b> Profit Balance &rarr; <b id="fmBal">$0.00</b> Main Balance</span>
+        <span class="hint">Booked to Profit: <b id="fpTotal">$0.00</b></span>
+        <span class="hint">Swept to Main: <b id="fmTotal">$0.00</b></span>
+        <span class="hint" id="fpRate">&mdash;</span>
+      </div>
+
+      <div class="grid g23" style="margin-bottom:14px">
+        <div class="card">
+          <div class="card-h"><h3>Insta Candlestick Terminal</h3><span class="hint" id="candleHint">5-second candles</span></div>
+          <div id="candleTabs" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px"></div>
+          <canvas id="candleCanvas" style="width:100%;height:240px;display:block"></canvas>
+          <div class="hint" id="candleStats" style="margin-top:10px;font-family:ui-monospace,monospace;font-size:11px">awaiting candles</div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Live Account</h3><span class="pill ok" id="livePill"><i class="dot"></i> LIVE</span></div>
+          <div class="kv"><span>Account</span><b class="mono" id="termAcct">—</b></div>
+          <div class="kv"><span>Live earnings</span><b id="termEarn">$0.00</b></div>
+          <div class="kv"><span>Profit Balance</span><b id="termProfit">$0.00</b></div>
+          <div class="kv"><span>Booked to Profit</span><b id="termFlowProfit">$0.00</b></div>
+          <div class="kv"><span>Swept to Main</span><b id="termFlowMain">$0.00</b></div>
+          <div class="kv"><span>Trades executed</span><b id="termTrades">0</b></div>
+          <div class="kv"><span>Main Balance</span><b id="termMain">$0.00</b></div>
+          <div class="kv"><span>Terminal clock</span><b class="mono" id="termClock">—</b></div>
+          <div class="notice info" style="margin-top:12px">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M2 12h20M12 2c3 3.4 3 16.6 0 20M12 2c-3 3.4-3 16.6 0 20"/></svg>
+            <b>Global Pilgrim Trading</b> — this account is broadcast to partner terminals abroad, telling them you are part of the live trading network.
+          </div>
+          <button class="btn-sm gold" style="width:100%;margin-top:12px" onclick="go('terminal')">Open Public Trading Floor</button>
+        </div>
+      </div>
+
+      <div class="grid g23" style="margin-bottom:14px">
+        <div class="card">
+          <div class="card-h"><h3>Live Market Board</h3><span class="hint" id="feedHint">awaiting feed</span></div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Instrument</th><th>Class</th><th class="num">Bid</th><th class="num">6s &Delta;</th><th class="num">24h</th><th>Signal</th><th></th></tr></thead>
+              <tbody id="marketBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><h3>Robot Control</h3><span class="pill off" id="robotPill">Stopped</span></div>
+          <div class="switch" style="margin-bottom:12px">
+            <div class="txt"><b>Autonomous Execution</b><span>Follows live 6-second direction on every enabled market.</span></div>
+            <div class="sw" id="robotSwitch" onclick="toggleRobot()"></div>
+          </div>
+          <div class="switch" style="margin-bottom:8px">
+            <div class="txt"><b>Human-Sense Supervisor</b><span>Watches balances, deploys idle capital and starts trading with no human directive.</span></div>
+            <div class="sw on" id="autoSwitch" onclick="toggleRobotAuto()"></div>
+          </div>
+          <div class="switch" style="margin-bottom:8px">
+            <div class="txt"><b>Auto-Invest Idle Capital</b><span>Moves idle Main Balance into trading so capital is never sitting still.</span></div>
+            <div class="sw on" id="autoInvestSwitch" onclick="toggleAutoInvest()"></div>
+          </div>
+          <div class="switch" style="margin-bottom:12px">
+            <div class="txt"><b>Auto-Sweep Profit &rarr; Main</b><span>Realised profit lands in Profit Balance, then moves to Main the same instant.</span></div>
+            <div class="sw on" id="autoSweepSwitch" onclick="toggleAutoSweep()"></div>
+          </div>
+          <div class="switch" style="margin-bottom:8px">
+            <div class="txt"><b>Continuous Trading</b><span>Keeps the robot online, re-entering every opportunity without a new directive.</span></div>
+            <div class="sw on" id="contSwitch" onclick="toggleContinuous()"></div>
+          </div>
+          <div class="switch" style="margin-bottom:12px">
+            <div class="txt"><b>Profit &rarr; Main Balance (direct)</b><span>Off = profit lands in your Profit Balance automatically. On = routed straight to Main instead.</span></div>
+            <div class="sw on" id="destSwitch" onclick="toggleProfitDestination()"></div>
+          </div>
+          <div class="form-grid c2" style="margin-bottom:10px">
+            <div><label class="flabel">Sense Window (seconds)</label><input class="inp" id="dirWin" type="number" min="2" max="60" step="1" value="6" onchange="setDirectionWindow(this.value)"></div>
+            <div><label class="flabel">Direction read</label><div class="hint" id="dirWinLbl" style="padding-top:9px">6s rise = BUY · 6s fall = SELL</div></div>
+          </div>
+          <div class="hint" id="robotSense" style="margin-bottom:10px">Supervisor online &mdash; monitoring.</div>
+          <div class="form-grid c2" style="margin-bottom:8px">
+            <div><label class="flabel">Credit from Main Balance</label><input class="inp" id="capAdd" type="number" step="0.01" placeholder="0.00"></div>
+            <div><label class="flabel">Return to Main Balance</label><input class="inp" id="capCut" type="number" step="0.01" placeholder="0.00"></div>
+          </div>
+          <div class="hint" id="capAvail" style="margin-bottom:10px">Main Balance available: $0.00</div>
+          <div style="display:flex;gap:8px;margin-bottom:10px">
+            <button class="btn-sm green" style="flex:1" onclick="adjustCapital(1)">Credit from Main</button>
+            <button class="btn-sm red" style="flex:1" onclick="adjustCapital(-1)">Return to Main</button>
+          </div>
+          <div style="display:flex;gap:8px;margin-bottom:14px">
+            <button class="btn-sm gold" style="flex:1" onclick="transferToMain('profit')">Profit &rarr; Main Balance</button>
+            <button class="btn-sm" style="flex:1" onclick="fillAllMain()">Credit All Main</button>
+          </div>
+          <div class="form-grid c2">
+            <div><label class="flabel">Lots per Robot Investment</label>
+              <select class="inp" id="robotLot" onchange="setRobotParam('lot',this.value)">
+                <option value="250">1 lot — $250</option>
+                <option value="500">2 lots — $500</option>
+                <option value="1000">4 lots — $1,000</option>
+                <option value="2500">10 lots — $2,500</option>
+                <option value="5000">20 lots — $5,000</option>
+                <option value="10000">40 lots — $10,000</option>
+              </select></div>
+            <div><label class="flabel">Take Profit (%)</label><input class="inp" id="robotTp" type="number" step="0.1" value="1.2" onchange="setRobotParam('tp',this.value)"></div>
+          </div>
+          <div class="form-grid c2" style="margin-top:8px">
+            <div><label class="flabel">Harvest Profit (%)</label><input class="inp" id="robotHarvest" type="number" step="0.01" value="0.05" onchange="setRobotParam('harvest',this.value)"></div>
+            <div><label class="flabel">Harvest rule</label><div class="hint" style="padding-top:9px">Any profit &ge; this is closed and posted to Profit Balance at once.</div></div>
+          </div>
+          <div class="notice info" style="margin-top:12px">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+            The instant a position is in profit it is harvested and posted to your Profit Balance automatically — profit never returns to trading capital. If a position closes at a loss only the loss is booked against trading capital.
+          </div>
+        </div>
+      </div>
+
+      <div class="grid g2">
+        <div class="card">
+          <div class="card-h"><h3>Manual Order</h3><span class="hint">Direct execution</span></div>
+          <div class="form-grid c3">
+            <div><label class="flabel">Instrument</label><select class="inp" id="manSym"></select></div>
+            <div><label class="flabel">Side</label><select class="inp" id="manSide"><option value="BUY">BUY</option><option value="SELL">SELL</option></select></div>
+            <div><label class="flabel">Notional (USD)</label><input class="inp" id="manAmt" type="number" step="1" value="100"></div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:12px">
+            <button class="btn-sm green" style="flex:1" onclick="manualOrder()">Execute Order</button>
+            <button class="btn-sm gold" style="flex:1" onclick="takeProfitAll()">Take Profit On All</button>
+          </div>
+          <div class="log" id="tradeLog" style="margin-top:14px;max-height:180px"></div>
+        </div>
+        <div class="card pad0">
+          <div class="card-h" style="padding:16px 18px 0"><h3>Open Positions</h3><span class="hint" id="posHint">0</span></div>
+          <div class="tbl-wrap" style="padding:0 6px 8px">
+            <table>
+              <thead><tr><th>Instrument</th><th>Side</th><th class="num">Entry</th><th class="num">Now</th><th class="num">P&amp;L</th><th></th></tr></thead>
+              <tbody id="posBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MINING -->
+    <section class="view" id="view-mining">
+      <div class="view-head">
+        <div>
+          <h2>Mining Engine</h2>
+          <p>Continuous reward accrual across every enabled coin. The engine runs until it is explicitly stopped, and settled credits post to the Main Balance where they can be sent anywhere.</p>
+        </div>
+        <div class="head-actions">
+          <button class="btn-sm green" onclick="startMining()">Start Engine</button>
+          <button class="btn-sm red" onclick="stopMining()">Stop Engine</button>
+        </div>
+      </div>
+
+      <div class="grid g4" style="margin-bottom:14px">
+        <div class="card metric green"><div class="lbl">Unsettled Credits</div><div class="val" id="mnPending">0.00</div><div class="sub">Accruing now</div></div>
+        <div class="card metric"><div class="lbl">Settled To Main</div><div class="val" id="mnSettled">0.00</div><div class="sub">Lifetime</div></div>
+        <div class="card metric teal"><div class="lbl">Hashrate</div><div class="val" id="mnHash">0 <small>MH/s</small></div><div class="sub" id="mnHashSub">Engine stopped</div></div>
+        <div class="card metric blue"><div class="lbl">Active Pools</div><div class="val" id="mnPools">0</div><div class="sub">Multi-coin</div></div>
+        <div class="card metric green"><div class="lbl">Profit per Settlement</div><div class="val" id="mnProfitPct">100%</div><div class="sub">Paid on top of accrued credits</div></div>
+      </div>
+
+      <div class="grid g23">
+        <div class="card">
+          <div class="card-h"><h3>Coin Allocation</h3><span class="hint">Enable or disable any coin</span></div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Coin</th><th>Pool</th><th class="num">Rate / min</th><th class="num">Accrued</th><th>Status</th><th></th></tr></thead>
+              <tbody id="mineBody"></tbody>
+            </table>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:14px">
+            <button class="btn-sm gold" style="flex:1" onclick="settleMining()">Settle Credits &rarr; Main Balance</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Engine Telemetry</h3><span class="hint">Live</span></div>
+          <div class="log" id="mineLog" style="max-height:330px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WALLETS -->
+    <section class="view" id="view-wallets">
+      <div class="view-head">
+        <div>
+          <h2>Wallets &amp; Balances</h2>
+          <p>Internal ledger custody. Transfers between your own wallets are instant and carry no network fee. Balances are held off-chain and settled on-chain only at withdrawal.</p>
+        </div>
+        <div class="head-actions">
+          <button class="btn-sm gold" onclick="openAddWallet()">Add Wallet</button>
+        </div>
+      </div>
+
+      <div class="grid g4" style="margin-bottom:14px" id="walletGrid"></div>
+
+      <div class="grid g2" style="margin-bottom:14px">
+        <div class="card">
+          <div class="card-h"><h3>Internal Transfer</h3><span class="hint">Zero fee &middot; instant</span></div>
+          <div class="form-grid c2">
+            <div><label class="flabel">From</label><select class="inp" id="trFrom"></select></div>
+            <div><label class="flabel">To</label><select class="inp" id="trTo"></select></div>
+          </div>
+          <div class="form-grid c2" style="margin-top:12px">
+            <div><label class="flabel">Amount (USD)</label><input class="inp" id="trAmt" type="number" step="0.01" placeholder="0.00"></div>
+            <div><label class="flabel">Narration</label><input class="inp" id="trNote" placeholder="Optional reference"></div>
+          </div>
+          <button class="btn-sm gold" style="width:100%;margin-top:12px" onclick="internalTransfer()">Post Transfer</button>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Deposit Addresses</h3><span class="hint">Per-network</span></div>
+          <div id="depositList"></div>
+        </div>
+      </div>
+
+      <div class="card pad0">
+        <div class="card-h" style="padding:16px 18px 0"><h3>Internal Ledger</h3><span class="hint">Append-only double entry</span></div>
+        <div class="tbl-wrap" style="padding:0 6px 8px">
+          <table>
+            <thead><tr><th>Time</th><th>Ref</th><th>Type</th><th>From</th><th>To</th><th class="num">Amount</th><th>Status</th></tr></thead>
+            <tbody id="ledgerBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- BANK -->
+    <section class="view" id="view-bank">
+      <div class="view-head">
+        <div>
+          <h2>External Bank Settlement</h2>
+          <p>Outbound settlement from Global Pilgrim Bank to any bank worldwide. A 0.1% settlement fee applies. Each instruction produces a stamped, signed receipt with serial, transaction ID and tracking ID.</p>
+        </div>
+        <div class="head-actions">
+          <button class="btn-sm" onclick="printReceipt()">Print Last Receipt</button>
+        </div>
+      </div>
+
+      <div class="grid g23" style="margin-bottom:14px">
+        <div class="card">
+          <div class="card-h"><h3>New Settlement Instruction</h3><span class="hint">SWIFT / CHATS / FPS</span></div>
+          <div class="form-grid c2">
+            <div><label class="flabel">Debit Wallet</label><select class="inp" id="bkFrom"></select></div>
+            <div><label class="flabel">Amount (USD)</label><input class="inp" id="bkAmt" type="number" step="0.01" placeholder="0.00"></div>
+            <div><label class="flabel">Beneficiary Bank</label><input class="inp" id="bkBank" placeholder="Bank name"></div>
+            <div><label class="flabel">Account Number</label><input class="inp" id="bkAcct" placeholder="Account number"></div>
+            <div><label class="flabel">Account Name</label><input class="inp" id="bkName" placeholder="Beneficiary name"></div>
+            <div><label class="flabel">SWIFT / BIC</label><input class="inp" id="bkSwift" placeholder="8 or 11 characters"></div>
+            <div><label class="flabel">Sort Code</label><input class="inp" id="bkSort" placeholder="Sort code"></div>
+            <div><label class="flabel">Branch Code</label><input class="inp" id="bkBranch" placeholder="Branch code"></div>
+            <div><label class="flabel">Account Type</label><select class="inp" id="bkType"><option>Business Account</option><option>Personal Account</option><option>Corporate Account</option><option>Trust Account</option></select></div>
+            <div><label class="flabel">Payment Method</label><select class="inp" id="bkMethod"><option>SWIFT</option><option>CHATS</option><option>FPS</option><option>SEPA</option><option>Local RTGS</option></select></div>
+          </div>
+          <div class="form-grid" style="margin-top:12px">
+            <div><label class="flabel">Payment Notes (Buyer, Invoice/Contract No., Product)</label><input class="inp" id="bkNote" placeholder="Buyer name, invoice number, product name"></div>
+          </div>
+          <div class="notice" style="margin-top:12px">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>
+            Beneficiary name is resolved from the account number and bank through the BVN matching layer before release. If the account cannot be verified, the instruction is held rather than released.
+          </div>
+          <button class="btn-sm gold" style="width:100%;margin-top:12px" onclick="submitSettlement()">Authorise Settlement</button>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><h3>Settlement Receipt</h3><span class="hint" id="rcHint">none issued</span></div>
+          <div id="receiptBox"><div class="empty">Authorise a settlement to generate a stamped receipt.</div></div>
+        </div>
+      </div>
+
+      <div class="grid g2" style="margin-bottom:14px">
+        <div class="card">
+          <div class="card-h"><h3>Receive From Any Bank Worldwide</h3><span class="hint">Inbound via API / protocol / IP</span></div>
+          <div class="hint" style="margin-bottom:10px">Global Pilgrim Bank accepts inbound payment from any bank in the world addressed by account number and bank name. Inbound instructions are matched by the receiving node (API, protocol or IP) and credited to the nominated wallet.</div>
+          <div class="form-grid c2">
+            <div><label class="flabel">Payer Bank</label><input class="inp" id="ibBank" placeholder="Originating bank"></div>
+            <div><label class="flabel">Payer Account Number</label><input class="inp" id="ibAcct" placeholder="Account number"></div>
+            <div><label class="flabel">Amount (USD)</label><input class="inp" id="ibAmt" type="number" step="0.01" placeholder="0.00"></div>
+            <div><label class="flabel">Credit Wallet</label><select class="inp" id="ibTo"></select></div>
+            <div><label class="flabel">Receiving Node / Protocol</label><input class="inp" id="ibNode" placeholder="API, protocol or IP" value="HQ-CORE"></div>
+            <div><label class="flabel">Reference</label><input class="inp" id="ibRef" placeholder="Invoice / contract"></div>
+          </div>
+          <button class="btn-sm gold" style="width:100%;margin-top:12px" onclick="receiveInbound()">Record Inbound Payment</button>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Bank Directory</h3><span class="hint">Commercial &amp; microfinance</span></div>
+          <div class="hint" style="margin-bottom:8px">Global Pilgrim Bank is listed alongside the commercial and microfinance banks. CBN registration is shown honestly as pending until the licence is granted.</div>
+          <div class="tbl-wrap" style="max-height:210px;overflow-y:auto">
+            <table><thead><tr><th>Bank</th><th>Code</th><th>Type</th></tr></thead><tbody id="bankDirBody"></tbody></table>
+          </div>
+          <div class="kv" style="margin-top:10px"><span>CBN registration</span><b id="cbnState">APPLICATION PENDING</b></div>
+        </div>
+      </div>
+
+      <div class="card pad0">
+        <div class="card-h" style="padding:16px 18px 0"><h3>External Ledger</h3><span class="hint">Outbound settlement history</span></div>
+        <div class="tbl-wrap" style="padding:0 6px 8px">
+          <table>
+            <thead><tr><th>Date / Time</th><th>Serial</th><th>Beneficiary</th><th>Bank</th><th class="num">Amount</th><th class="num">Fee</th><th>Status</th></tr></thead>
+            <tbody id="bankBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAYOUT RAILS -->
+    <section class="view" id="view-payouts">
+      <div class="view-head">
+        <div>
+          <h2>Payout Rails &mdash; Aggregator Withdrawals</h2>
+          <p>One withdrawal desk for every rail: African and Nigerian banks, SWIFT / SEPA / ACH, crypto, PayPal, gift cards, bills and SIM top-up. Instead of integrating thousands of banks by hand, the engine routes through licensed payout aggregators. Every withdrawal carries account number, account name, receiver name, amount, date and time, serial number and transaction ID.</p>
+        </div>
+        <div class="head-actions">
+          <button class="btn-sm" onclick="printPayoutReceipt()">Print Last Payout Receipt</button>
+        </div>
+      </div>
+
+      <div class="notice er" style="margin-bottom:14px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+        <b>Security:</b> this page is a static single-file console. It never holds an API secret key and it never calls a payment provider directly &mdash; a user could edit browser JavaScript and drain funds. Instructions recorded here are <b>authorisations</b>; the actual payout is executed by the bundled secure backend (<span class="mono">server/server.js</span>) which performs the balance lock, provider API call and webhook reconciliation. Live rails stay disabled until that backend and your KYB-approved provider keys are configured.
+      </div>
+
+      <div class="card" style="margin-bottom:14px">
+        <div class="card-h"><h3>Select Rail</h3><span class="hint" id="poRailHint">Bank Transfer &middot; Nigeria & Africa</span></div>
+        <div id="poRailTabs" style="display:flex;flex-wrap:wrap;gap:8px">
+          <button class="btn-sm po-rail active" data-rail="bank" onclick="setPayoutRail('bank')">Bank Transfer (NG / Africa)</button>
+          <button class="btn-sm po-rail" data-rail="swift" onclick="setPayoutRail('swift')">SWIFT / SEPA / ACH</button>
+          <button class="btn-sm po-rail" data-rail="crypto" onclick="setPayoutRail('crypto')">Crypto</button>
+          <button class="btn-sm po-rail" data-rail="paypal" onclick="setPayoutRail('paypal')">PayPal Payouts</button>
+          <button class="btn-sm po-rail" data-rail="giftcard" onclick="setPayoutRail('giftcard')">Gift Cards</button>
+          <button class="btn-sm po-rail" data-rail="bills" onclick="setPayoutRail('bills')">Bills</button>
+          <button class="btn-sm po-rail" data-rail="sim" onclick="setPayoutRail('sim')">SIM Top-Up</button>
+        </div>
+      </div>
+
+      <div class="grid g23" style="margin-bottom:14px">
+        <div class="card">
+          <div class="card-h"><h3 id="poFormTitle">Bank Withdrawal</h3><span class="pill off" id="poVerifyPill">unverified</span></div>
+
+          <div class="form-grid c2">
+            <div id="poCountryWrap"><label class="flabel">Country</label><select class="inp" id="poCountry" onchange="loadPayoutBanks()"></select></div>
+            <div id="poProviderWrap"><label class="flabel">Aggregator</label><select class="inp" id="poProvider" onchange="loadPayoutBanks()"></select></div>
+            <div id="poBankWrap"><label class="flabel">Bank</label><select class="inp" id="poBank"></select></div>
+            <div id="poNetworkWrap" style="display:none"><label class="flabel">Network / Chain</label><select class="inp" id="poNetwork"></select></div>
+            <div><label class="flabel" id="poAcctLbl">Account Number</label><input class="inp" id="poAcct" placeholder="0123456789" oninput="resetVerify()"></div>
+            <div><label class="flabel">Account Name (resolved)</label><input class="inp" id="poAcctName" placeholder="Resolved by aggregator" readonly></div>
+            <div><label class="flabel">Receiver Name</label><input class="inp" id="poReceiver" placeholder="Name on the receiving account"></div>
+            <div><label class="flabel">Amount (USD)</label><input class="inp" id="poAmount" type="number" step="0.01" placeholder="0.00"></div>
+            <div><label class="flabel">Debit Wallet</label><select class="inp" id="poFrom"></select></div>
+            <div><label class="flabel">Narration / Reference</label><input class="inp" id="poNote" placeholder="Invoice, contract or product reference"></div>
+          </div>
+
+          <div style="display:flex;gap:8px;margin-top:12px">
+            <button class="btn-sm" style="flex:1" onclick="verifyPayoutAccount()">Verify Account Name</button>
+            <button class="btn-sm gold" style="flex:1" onclick="submitPayout()">Authorise Withdrawal</button>
+          </div>
+          <div class="hint" id="poFeeHint" style="margin-top:10px">Aggregator fee 0.1% &middot; settlement T+0 for local rails.</div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><h3>Withdrawal Receipt</h3><span class="hint" id="poRcHint">none issued</span></div>
+          <div id="payoutReceipt"><div class="empty">Authorise a withdrawal to generate a stamped payout receipt.</div></div>
+        </div>
+      </div>
+
+      <div class="card pad0">
+        <div class="card-h" style="padding:16px 18px 0"><h3>Payout Ledger</h3><span class="hint">Every instruction, serial and transaction ID</span></div>
+        <div class="tbl-wrap" style="padding:0 6px 8px">
+          <table>
+            <thead><tr><th>Date / Time</th><th>Rail</th><th>Serial</th><th>Receiver</th><th class="num">Amount</th><th>Transaction ID</th><th>Status</th></tr></thead>
+            <tbody id="payoutBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLIENTS -->
+    <section class="view" id="view-clients">
+      <div class="view-head">
+        <div>
+          <h2>Client Accounts</h2>
+          <p>Only the administrator can open an account. Every client is issued a unique account number, wallet address and access node, and every login or transaction is stamped with location and device detail.</p>
+        </div>
+        <div class="head-actions">
+          <button class="btn-sm gold" id="openAcctBtn" onclick="openAddClient()">Open New Account</button>
+        </div>
+      </div>
+
+      <div class="grid g2" style="margin-bottom:14px">
+        <div class="card" id="adminOpenCard">
+          <div class="card-h"><h3>Open Customer Bank Account</h3><span class="hint">Real 10-digit Global Pilgrim number</span></div>
+          <div class="hint" style="margin-bottom:10px">Every new customer receives a real ten-digit Global Pilgrim Bank account number (bank code 70) with a modulus check digit, exactly like a commercial bank. The administrator can change it later.</div>
+          <button class="btn-sm gold" style="width:100%" onclick="openAddClient()">Open Account With Customer Details</button>
+          <div class="kv" style="margin-top:12px"><span>Bank</span><b>Global Pilgrim Bank</b></div>
+          <div class="kv"><span>Bank code</span><b class="mono">70</b></div>
+          <div class="kv"><span>Number format</span><b class="mono">70XXXXXXX + check digit</b></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Client Bank Transfer</h3><span class="hint">Network / SMS-chip rails</span></div>
+          <div class="form-grid c2">
+            <div><label class="flabel">Client Account</label><select class="inp" id="cbClient"></select></div>
+            <div><label class="flabel">Amount (USD)</label><input class="inp" id="cbAmt" type="number" step="0.01" placeholder="0.00"></div>
+            <div><label class="flabel">Beneficiary Bank</label><select class="inp" id="cbBank"></select></div>
+            <div><label class="flabel">Account Number</label><input class="inp" id="cbAcct" placeholder="10 digits"></div>
+            <div><label class="flabel">Account Name</label><input class="inp" id="cbName" placeholder="Beneficiary name"></div>
+            <div><label class="flabel">Narration</label><input class="inp" id="cbNote" placeholder="Optional reference"></div>
+          </div>
+          <button class="btn-sm green" style="width:100%;margin-top:12px" onclick="clientSendBank()">Send To Other Bank</button>
+          <div class="hint" style="margin-top:8px">0.1% fee · debits the client balance and appears on the client dashboard in real time.</div>
+        </div>
+      </div>
+      <div class="card pad0">
+        <div class="card-h" style="padding:16px 18px 0"><h3>Register</h3><span class="hint" id="clientCount">0 accounts</span></div>
+        <div class="tbl-wrap" style="padding:0 6px 8px">
+          <table>
+            <thead><tr><th>Account</th><th>Holder</th><th>Origin</th><th>Node / IP</th><th class="num">Balance</th><th>Status</th><th>Last Seen</th></tr></thead>
+            <tbody id="clientBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- NETWORK -->
+    <section class="view" id="view-network">
+      <div class="view-head">
+        <div>
+          <h2>Network Surveillance Terminal</h2>
+          <p>24/7 intrusion monitoring. Signals are geo-resolved, device-classified and escalated to the alarm register. Camera mesh nodes can be attached to any location to obtain visual confirmation.</p>
+        </div>
+        <div class="head-actions">
+          <button class="btn-sm" onclick="addCameraNode()">Attach Camera</button>
+          <button class="btn-sm red" onclick="raiseAlarm()">Test Alarm</button>
+        </div>
+      </div>
+
+      <div class="grid g23" style="margin-bottom:14px">
+        <div class="card">
+          <div class="card-h"><h3>Global Signal Map</h3><span class="hint" id="mapHint">tracking</span></div>
+          <div class="radar-wrap">
+            <canvas id="radarCanvas"></canvas>
+            <div class="radar-hud">
+              <div class="tl">GRID 1:1 &middot; WGS84<br>ZOOM <span id="hudZoom">4.2x</span></div>
+              <div class="tr" id="hudCoord">LAT --.----<br>LON --.----</div>
+              <div class="bl" id="hudNode">NODE: HQ-CORE</div>
+              <div class="br">SIGNALS <span id="hudSignals">0</span><br>ALARMS <span id="hudAlarms">0</span></div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:12px">
+            <button class="btn-sm" onclick="zoomMap(1.3)">Zoom In</button>
+            <button class="btn-sm" onclick="zoomMap(0.77)">Zoom Out</button>
+            <button class="btn-sm gold" onclick="pingSignals()">Re-scan Signals</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Alarm Register</h3><span class="pill warn" id="alarmPill">0 active</span></div>
+          <div id="alarmList" style="max-height:330px;overflow-y:auto"></div>
+        </div>
+      </div>
+
+      <div class="grid g2">
+        <div class="card">
+          <div class="card-h"><h3>Signal Trace</h3><span class="hint">Device &amp; transport</span></div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Time</th><th>Transport</th><th>Origin</th><th>Device</th><th>Severity</th></tr></thead>
+              <tbody id="signalBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Camera Mesh</h3><span class="hint" id="camHint">0 nodes</span></div>
+          <div id="camList"></div>
+          <div class="log" id="survLog" style="margin-top:12px;max-height:150px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NODES -->
+    <section class="view" id="view-nodes">
+      <div class="view-head">
+        <div>
+          <h2>Node &amp; API Links</h2>
+          <p>Five link slots are provisioned by default and more can be added without limit. Each slot binds a network endpoint, protocol, IP or API key so the engine can reach additional banks and chains concurrently.</p>
+        </div>
+        <div class="head-actions">
+          <button class="btn-sm gold" onclick="openAddNode()">Add Link Slot</button>
+        </div>
+      </div>
+
+      <div class="grid g2" style="margin-bottom:14px" id="nodeGrid"></div>
+
+      <div class="grid g2">
+        <div class="card">
+          <div class="card-h"><h3>Endpoint Health</h3><span class="hint">Latency probe</span></div>
+          <div class="log" id="nodeLog" style="max-height:230px"></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Payment Link Generator</h3><span class="hint">No account number exposed</span></div>
+          <div class="form-grid c2">
+            <div><label class="flabel">Payee Name</label><input class="inp" id="plName" value="Olawale Abdul-ganiyu Adeshina"></div>
+            <div><label class="flabel">Amount (USD)</label><input class="inp" id="plAmt" type="number" step="0.01" placeholder="0.00"></div>
+            <div><label class="flabel">Phone</label><input class="inp" id="plPhone" value="+2349030277275"></div>
+            <div><label class="flabel">Purpose</label><input class="inp" id="plPurpose" placeholder="Invoice / contract"></div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:12px">
+            <button class="btn-sm gold" style="flex:1" onclick="generatePayLink()">Generate Payment Link</button>
+            <button class="btn-sm" style="flex:1" onclick="generateInvoice()">Generate Invoice</button>
+          </div>
+          <div id="payLinkOut" style="margin-top:12px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="view" id="view-settings">
+      <div class="view-head">
+        <div>
+          <h2>Settings &amp; Security</h2>
+          <p>Operator credentials, settlement limits and engine defaults. Changes are written to the audit trail with the operator identity and timestamp.</p>
+        </div>
+      </div>
+
+      <div class="grid g2" style="margin-bottom:14px">
+        <div class="card">
+          <div class="card-h"><h3>Operator Credentials</h3><span class="hint">Administrator</span></div>
+          <div class="form-grid c2">
+            <div><label class="flabel">Operator ID</label><input class="inp" id="setId"></div>
+            <div><label class="flabel">New Access Key</label><input class="inp" id="setKey" type="password" placeholder="Leave blank to keep"></div>
+            <div><label class="flabel">New Security PIN</label><input class="inp" id="setPin" type="password" maxlength="6" placeholder="6 digits"></div>
+            <div><label class="flabel">Settlement Fee (%)</label><input class="inp" id="setFee" type="number" step="0.01"></div>
+          </div>
+          <button class="btn-sm gold" style="width:100%;margin-top:12px" onclick="saveSettings()">Save Credentials</button>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><h3>Engine Defaults</h3><span class="hint">Applied on start</span></div>
+          <div class="switch" style="margin-bottom:10px">
+            <div class="txt"><b>Auto-settle mining credits</b><span>Post accruals to Main Balance automatically.</span></div>
+            <div class="sw" id="swAutoSettle" onclick="toggleSetting('autoSettle', this)"></div>
+          </div>
+          <div class="switch" style="margin-bottom:10px">
+            <div class="txt"><b>Require PIN on settlement</b><span>Second factor for outbound bank transfers.</span></div>
+            <div class="sw" id="swRequirePin" onclick="toggleSetting('requirePin', this)"></div>
+          </div>
+          <div class="switch">
+            <div class="txt"><b>Surveillance auto-escalation</b><span>Raise alarm on high-severity signals.</span></div>
+            <div class="sw" id="swAutoAlarm" onclick="toggleSetting('autoAlarm', this)"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid g2">
+        <div class="card">
+          <div class="card-h"><h3>Data Custody</h3><span class="hint">Append-only</span></div>
+          <div class="notice info">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+            Records cannot be deleted from this console. Corrections are posted as new reversing entries so the ledger remains complete.
+          </div>
+          <div class="kv"><span>Ledger entries</span><b id="dLedger">0</b></div>
+          <div class="kv"><span>Audit records</span><b id="dAudit">0</b></div>
+          <div class="kv"><span>Client accounts</span><b id="dClients">0</b></div>
+          <div class="kv"><span>Storage</span><b>Local encrypted vault</b></div>
+          <div style="display:flex;gap:8px;margin-top:14px">
+            <button class="btn-sm" style="flex:1" onclick="exportBackup()">Export Backup</button>
+            <button class="btn-sm" style="flex:1" onclick="document.getElementById('importFile').click()">Restore</button>
+            <input type="file" id="importFile" accept=".json" style="display:none" onchange="importBackup(event)">
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Deployment Protection</h3><span class="hint" id="sealState">open</span></div>
+          <div class="notice info">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            A sealed deployment is read-only: no posting, no settlement, no setting change. Share the sealed link when someone only needs to view the console.
+          </div>
+          <div class="kv"><span>This session</span><b id="sealMode">OPEN</b></div>
+          <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+            <button class="btn-sm red" style="flex:1" onclick="sealNow()">Seal This Browser</button>
+            <button class="btn-sm" style="flex:1" onclick="unsealNow()">Unseal</button>
+            <button class="btn-sm gold" style="flex:1" onclick="copySealedLink()">Copy Read-Only Link</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Contact &amp; Ownership</h3><span class="hint">Global Pilgrim Bank</span></div>
+          <div class="kv"><span>Proprietor</span><b>Olawale Abdul-ganiyu Adeshina</b></div>
+          <div class="kv"><span>Email (primary)</span><b>globalpilgrimautonomous@gmail.com</b></div>
+          <div class="kv"><span>Email (alt)</span><b>globalpilgrim@gmail.com</b></div>
+          <div class="kv"><span>Phone</span><b>+2349030277275</b></div>
+          <div class="kv"><span>Registered office</span><b>Global Pilgrim House, Victoria Island, Lagos State, Nigeria</b></div>
+          <div class="kv"><span>Build</span><b id="dBuild">v4.0</b></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Licence, Trademark &amp; Right to Operate</h3><span class="hint">Honest status</span></div>
+          <div class="kv"><span>Banking licence (CBN)</span><b id="licState">APPLICATION PENDING</b></div>
+          <div class="kv"><span>Trademark</span><b id="tmState">FILED &mdash; NOT YET REGISTERED</b></div>
+          <div class="kv"><span>Registered office</span><b>Lagos State, Nigeria</b></div>
+          <div class="kv"><span>Operating scope</span><b>Worldwide (subject to local law)</b></div>
+          <div class="notice" style="margin-top:12px">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>
+            These statuses are recorded exactly as filed. No licence, registration or trademark is claimed as granted until the relevant authority issues it. Operating in any jurisdiction remains subject to that jurisdiction's law and to provider KYB approval.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AUDIT -->
+    <section class="view" id="view-audit">
+      <div class="view-head">
+        <div>
+          <h2>Audit Trail</h2>
+          <p>Immutable record of every operator action, engine event and settlement. Entries are ordered newest first and can be exported but never removed.</p>
+        </div>
+        <div class="head-actions">
+          <button class="btn-sm" onclick="exportAudit()">Export CSV</button>
+        </div>
+      </div>
+      <div class="card pad0">
+        <div class="tbl-wrap" style="padding:8px 6px">
+          <table>
+            <thead><tr><th>Timestamp</th><th>Operator</th><th>Action</th><th>Detail</th><th>Node</th></tr></thead>
+            <tbody id="auditBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRADING FLOOR (PUBLIC TERMINAL) -->
+    <section class="view" id="view-terminal">
+      <div class="view-head">
+        <div>
+          <h2>Global Pilgrim Trading &mdash; Public Trading Floor</h2>
+          <p>Live Forex terminal broadcast to partner desks abroad. Live account, live earnings, 5-second candlestick reading, market history and the full date in day, month and year. This is a live account, not a demo.</p>
+        </div>
+        <div class="head-actions">
+          <span class="pill ok" id="termPill2"><i class="dot"></i> BROADCASTING</span>
+        </div>
+      </div>
+
+      <div class="grid g4" style="margin-bottom:14px">
+        <div class="card metric green"><div class="lbl">Live Earnings</div><div class="val" id="tfEarn">0.00</div><div class="sub">Realised, routed to Main</div></div>
+        <div class="card metric teal"><div class="lbl">Trades</div><div class="val" id="tfTrades">0</div><div class="sub" id="tfWinRate">0% win rate</div></div>
+        <div class="card metric blue"><div class="lbl">Open Exposure</div><div class="val" id="tfExposure">0.00</div><div class="sub" id="tfOpen">0 open</div></div>
+        <div class="card metric"><div class="lbl">Terminal Date</div><div class="val" id="tfDate" style="font-size:16px">--</div><div class="sub" id="tfTime">--:--:--</div></div>
+      </div>
+
+      <div class="grid g23" style="margin-bottom:14px">
+        <div class="card">
+          <div class="card-h"><h3>Live Candle Reading</h3><span class="hint" id="tfCandleHint">5-second candles</span></div>
+          <div id="tfTabs" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px"></div>
+          <canvas id="tfCanvas" style="width:100%;height:260px;display:block"></canvas>
+          <div class="hint" id="tfStats" style="margin-top:10px;font-family:ui-monospace,monospace;font-size:11px">awaiting candles</div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Partner Terminal Notice</h3><span class="hint">Global Pilgrim Trading</span></div>
+          <div class="notice info" style="margin-bottom:12px">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M2 12h20M12 2c3 3.4 3 16.6 0 20M12 2c-3 3.4-3 16.6 0 20"/></svg>
+            <b>You are part of trading.</b> This terminal is visible to partner desks abroad: Global Pilgrim Trading is live on the network and this account is actively trading.
+          </div>
+          <div class="kv"><span>Account</span><b class="mono" id="tfAcct">&mdash;</b></div>
+          <div class="kv"><span>Account holder</span><b>Olawale Abdul-ganiyu Adeshina</b></div>
+          <div class="kv"><span>Robot</span><b id="tfRobot">idle</b></div>
+          <div class="kv"><span>Sense window</span><b id="tfWin">6 seconds</b></div>
+          <div class="kv"><span>Profit routing</span><b id="tfRoute">Main Balance (direct)</b></div>
+          <div class="kv"><span>Terminal clock</span><b class="mono" id="tfClock">&mdash;</b></div>
+          <div class="kv"><span>GPC (international)</span><b id="tfGpc">$0.00</b></div>
+        </div>
+      </div>
+
+      <div class="card pad0">
+        <div class="card-h" style="padding:16px 18px 0"><h3>Market History</h3><span class="hint">Candle close history with full date</span></div>
+        <div class="tbl-wrap" style="padding:0 6px 8px">
+          <table>
+            <thead><tr><th>Date (day month year)</th><th>Time</th><th>Instrument</th><th class="num">Open</th><th class="num">High</th><th class="num">Low</th><th class="num">Close</th><th>Direction</th></tr></thead>
+            <tbody id="tfHistory"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid g23" style="margin-top:14px">
+        <div class="card pad0">
+          <div class="card-h" style="padding:16px 18px 0"><h3>Matrix Terminal &mdash; Live Stream</h3><span class="hint" id="mxClock">&mdash;</span></div>
+          <canvas id="matrixCanvas" style="width:100%;height:180px;display:block;border-radius:0 0 12px 12px"></canvas>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Terminal Feed</h3><span class="pill ok">live</span></div>
+          <div class="log" id="matrixFeed" style="max-height:180px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLOUD TRAFFIC -->
+    <section class="view" id="view-traffic">
+      <div class="view-head">
+        <div>
+          <h2>Cloud Traffic &mdash; Market Capital Delivery</h2>
+          <p>Autonomous delivery lanes that arrange market capital and the crypto market without a trading robot. Each completed task credits a flat $100 to the Main Balance and stamps the wallet address it arrived on.</p>
+        </div>
+        <div class="head-actions">
+          <button class="btn-sm gold" onclick="toggleTraffic()" id="ctBtn">Start / Stop</button>
+        </div>
+      </div>
+
+      <div class="grid g4" style="margin-bottom:14px">
+        <div class="card metric green"><div class="lbl">Traffic Earnings</div><div class="val" id="ctEarned">$0.00</div><div class="sub">Credited to Main Balance</div></div>
+        <div class="card metric teal"><div class="lbl">Tasks Completed</div><div class="val" id="ctTasks">0</div><div class="sub">One task every 6 seconds</div></div>
+        <div class="card metric blue"><div class="lbl">Per Task</div><div class="val" id="ctPer">$100.00</div><div class="sub">Flat, no robot involved</div></div>
+        <div class="card metric"><div class="lbl">Last Lane</div><div class="val" id="ctLane" style="font-size:15px">idle</div><div class="sub"><span class="pill off" id="ctPill">stopped</span></div></div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px">
+        <div class="card-h"><h3>Receiving Wallet Address</h3><span class="hint">stamped on every task</span></div>
+        <div class="mono" id="ctWallet" style="font-size:12px;word-break:break-all;color:#2fd0bb">&mdash;</div>
+        <p class="hint" style="margin-top:8px">Every traffic credit is written to the ledger with this address, the lane name and the timestamp, so each $100 can be traced back to the exact delivery route that produced it.</p>
+      </div>
+
+      <div class="grid g23">
+        <div class="card pad0">
+          <div class="card-h" style="padding:16px 18px 0"><h3>Delivery Lanes</h3><span class="hint">pause or resume any lane</span></div>
+          <div class="tbl-wrap" style="padding:0 6px 8px">
+            <table>
+              <thead><tr><th>Lane</th><th>Class</th><th class="num">Tasks</th><th class="num">Earned</th><th>State</th><th></th></tr></thead>
+              <tbody id="ctBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Traffic Ledger</h3><span class="hint">latest 12</span></div>
+          <div class="log" id="ctLedger" style="max-height:320px"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTEGRATIONS -->
+    <section class="view" id="view-integrations">
+      <div class="view-head">
+        <div>
+          <h2>Payment Integrations &mdash; Health Scan</h2>
+          <p>A curated registry of licensed payment providers. The robot probes each provider endpoint and reports reachability, latency and the date of the last check, then notifies you when the payment section is confirmed healthy.</p>
+        </div>
+        <div class="head-actions">
+          <button class="btn-sm gold" id="scanBtn" onclick="scanIntegrations()">Run Scan</button>
+        </div>
+      </div>
+
+      <div class="notice" style="margin-bottom:14px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+        <b>Important:</b> the robot never copies or installs third-party source code from GitHub, Google, Amazon, Yahoo or Yandex. Silently pulling code from the internet into a payment system is a supply-chain attack vector. Instead the robot verifies each provider's official endpoint and reports whether it is reachable and correct. Integrations are enabled only with your own KYB-approved provider keys on the secure backend.
+      </div>
+
+      <div class="grid g23" style="margin-bottom:14px">
+        <div class="card pad0">
+          <div class="card-h" style="padding:16px 18px 0"><h3>Provider Registry</h3><span class="hint" id="intHint">not scanned</span></div>
+          <div class="tbl-wrap" style="padding:0 6px 8px">
+            <table>
+              <thead><tr><th>Provider</th><th>Rail</th><th>Endpoint</th><th>Status</th><th class="num">Latency</th><th>Last Check</th></tr></thead>
+              <tbody id="intBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Robot Scan Log</h3><span class="pill off" id="intPill">idle</span></div>
+          <div class="log" id="intLog" style="max-height:340px"></div>
+        </div>
+      </div>
+
+      <div class="card pad0" style="margin-bottom:14px">
+        <div class="card-h" style="padding:16px 18px 0">
+          <h3>Security Modules &mdash; Integrity & Signed Webhooks</h3>
+          <span class="pill ok" id="secModPill">enforced</span>
+        </div>
+        <p class="hint" style="padding:6px 18px 0;line-height:1.6">
+          Two hardening modules run on the secure Node backend, never in this page. A check that lives in browser JavaScript can be edited by whoever opens DevTools, so the browser only <em>reports</em> status; the server is what actually enforces it.
+        </p>
+        <div class="tbl-wrap" style="padding:8px 6px 10px">
+          <table>
+            <thead><tr><th>Module</th><th>Mechanism</th><th>Guards</th><th>Behaviour on failure</th><th>State</th></tr></thead>
+            <tbody id="secModBody"></tbody>
+          </table>
+        </div>
+        <div style="padding:0 18px 16px;font-size:11px;color:#7d8aa3;line-height:1.7">
+          <b style="color:#c9a227">Verify from the server:</b>
+          <code class="mono">cd server && npm run integrity</code> &mdash; prints APPROVED or REJECTED per module.
+          Regenerate the allowlist only after a reviewed change: <code class="mono">npm run integrity:generate</code>.
+          Signed callbacks arrive at <code class="mono">POST /api/webhooks/credit/:gateway</code> with an <code class="mono">X-GP-Signature</code> header.
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="toasts"></div>
+
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
