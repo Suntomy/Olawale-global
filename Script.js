@@ -1,3 +1,4 @@
+
 <script>
 async function startPayment(email, amountNaira) {
   try {
