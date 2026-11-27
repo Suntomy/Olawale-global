@@ -1,0 +1,10 @@
+{
+  "algorithm": "sha256",
+  "generatedAt": "2026-11-27T02:20:25.812Z",
+  "approved": {
+    "server.js": "f299761f6acd59e377541abfb22fb0d107733821c7fdc8aa9dbd6d313d9b9b8b",
+    "webhooks.js": "e60dfc7cfec38e4493da65a8d9267e4a78425e8c7cdbc9322c39fecc0f2523ee",
+    "integrity.js": "da92368a8b4bd7ed52f037bdd8bafaac9747604a51e619bba865bf604213a7cc",
+    "schema.sql": "402cfa21ff51f6db0771248f6d69b034c116cd4f6250156b0bfed5ac4ac52b77"
+  }
+}

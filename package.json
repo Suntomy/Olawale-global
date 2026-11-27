@@ -1,0 +1,25 @@
+{
+  "name": "global-pilgrim-payout-service",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Secure payout aggregator backend for the Global Pilgrim console. All balance locks and provider API calls happen here, never in the browser.",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "migrate": "node migrate.js",
+    "integrity": "node integrity.js --verify",
+    "integrity:generate": "node integrity.js --generate"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "ethers": "^6.11.1",
+    "express": "^4.22.3",
+    "express-rate-limit": "^7.5.1",
+    "helmet": "^7.2.0",
+    "pg": "^8.23.1"
+  }
+}
